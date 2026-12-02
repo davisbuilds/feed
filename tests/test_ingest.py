@@ -121,7 +121,7 @@ class TestContentExtraction:
 
 
 class TestAtomicSave:
-    """Tests for atomic article save (DATA-1 fix)."""
+    """Tests for atomic article save."""
 
     @pytest.fixture
     def db(self):
@@ -163,7 +163,7 @@ class TestAtomicSave:
 
 
 class TestFeedTimeout:
-    """Tests for feed fetching timeout (CONC-1 fix)."""
+    """Tests for feed fetching timeout."""
 
     @patch("feed.ingest.feeds.httpx.get")
     def test_fetch_feed_uses_httpx_with_timeout(self, mock_get):
@@ -258,7 +258,7 @@ class TestFeedTimeout:
 
 
 class TestFeedStatusTimestamp:
-    """Tests for deprecated datetime.utcnow() replacement (DATA-2 fix)."""
+    """Tests for deprecated datetime.utcnow() replacement."""
 
     @pytest.fixture
     def db(self):
