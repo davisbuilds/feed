@@ -24,6 +24,7 @@ import shutil
 import subprocess
 import sys
 from datetime import UTC, datetime, timedelta
+from importlib import resources
 from importlib.metadata import version as package_version
 from pathlib import Path
 from typing import Literal
@@ -321,22 +322,25 @@ LLM_PROVIDER={provider}
     config_file.write_text(config_content)
     console.print(f"\n[green]✓[/green] Config written to {config_file}")
 
-    # Offer to copy sample feeds.yaml
     console.print("\n[bold cyan]Feeds Configuration[/bold cyan]")
     feeds_dest = XDG_CONFIG_PATH / "feeds.yaml"
-    sample_feeds = (_CHECKOUT_ROOT or Path(__file__).parent.parent) / "config" / "feeds.yaml"
+    checkout_sample = (_CHECKOUT_ROOT or Path(__file__).parent.parent) / "config" / "feeds.yaml"
+    sample_feeds = (
+        checkout_sample
+        if checkout_sample.is_file()
+        else resources.files("feed").joinpath("feeds.yaml")
+    )
 
     if feeds_dest.exists() and not force:
         console.print(f"[dim]feeds.yaml already exists at {feeds_dest}[/dim]")
-    elif sample_feeds.exists():
+    elif sample_feeds.is_file():
         copy_feeds = typer.confirm(
             f"Copy sample feeds.yaml to {feeds_dest}?",
             default=True,
         )
         if copy_feeds:
-            import shutil
-
-            shutil.copy(sample_feeds, feeds_dest)
+            with resources.as_file(sample_feeds) as sample_path:
+                shutil.copy(sample_path, feeds_dest)
             console.print(f"[green]✓[/green] Copied feeds.yaml to {feeds_dest}")
             console.print("[dim]Edit this file to add your RSS feeds[/dim]")
     else:

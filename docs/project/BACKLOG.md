@@ -35,11 +35,3 @@ CLI launches Python directly.
 
 Qualify a patched release starting at 21.14.13, then update the lock and run
 the locked development checks.
-
-### Offer a sample feed list in wheel installs
-
-- **What:** the wheel does not include `config/feeds.yaml`, so `feed init` offers
-  the sample when run from a source checkout but has no bundled sample in a
-  wheel installation.
-- **Next:** decide whether to ship a sample as package data, and test the prompt
-  and copy behavior from an installed wheel if it is included.

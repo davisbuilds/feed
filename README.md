@@ -76,6 +76,8 @@ uv sync
 The setup wizard writes `~/.config/feed/config.env` and `~/.config/feed/feeds.yaml`
 so the installed `feed` command can run from any directory. Email delivery is
 optional and can be skipped if you only want terminal output.
+The sample feed list is bundled in wheel installs too; the wizard offers to copy
+it so you can replace or extend the examples with your own subscriptions.
 
 Optional global install from the repo root:
 
