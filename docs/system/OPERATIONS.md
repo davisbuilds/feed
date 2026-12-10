@@ -144,6 +144,11 @@ Terminal-only ingestion/status/cache commands do not need Resend credentials.
 - Active feed config is `settings.config_dir / "feeds.yaml"`; do not assume the
   repo's `config/feeds.yaml` is live for a user.
 
+`feed init` offers to copy the sample to `~/.config/feed/feeds.yaml`. The canonical
+sample is `config/feeds.yaml`; the wheel build includes that same file as
+`feed/feeds.yaml` package data. The wizard prefers the checkout sample when present
+and otherwise reads the bundled copy with `importlib.resources`.
+
 ## Scripts
 
 Utility scripts in `scripts/`:

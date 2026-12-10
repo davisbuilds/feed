@@ -7,7 +7,6 @@
     ".github/dependabot.yml": 3,
     ".github/workflows/release-please.yml": 3,
     ".github/workflows/zizmor.yml": 8,
-    "scripts/check_publication_hygiene.py": 4,
-    "src/feed/cli.py": 1
+    "scripts/check_publication_hygiene.py": 4
   }
 }

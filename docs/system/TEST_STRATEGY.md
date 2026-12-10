@@ -75,6 +75,16 @@ This document outlines the testing strategy for the Substack Digest Agent. It co
 
 ## 5. Automated Test Suite Plan
 
+`tests/test_wheel_install.py` builds a wheel, installs it and the hash-checked locked
+dependencies into a fresh virtual environment, and runs `feed init` outside the
+checkout with a temporary home. It accepts the sample prompt and checks the copied
+bytes against `config/feeds.yaml`. Run `uv sync --locked --extra dev` first to
+populate the build-backend cache. Building and installing the project wheel are
+offline; only installation of locked dependencies may need network access.
+The pre-fix regression failed at the prompt assertion with
+`No sample feeds.yaml found to copy`. The checkout-copy test in
+`tests/test_cli_helpers.py` covers running the source CLI from another directory.
+
 We will expand `tests/` to include:
 
 - `tests/test_ingest_edge_cases.py`: Mocks for malformed feeds.
