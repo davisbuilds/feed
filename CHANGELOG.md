@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.1](https://github.com/davisbuilds/feed/compare/v0.4.0...v0.4.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **init:** bundle the sample feed list in wheel installs ([284e1d8](https://github.com/davisbuilds/feed/commit/284e1d89e23d9b99fe8d0a2a29429fbec412150f))
+* **init:** offer the bundled sample after wheel installation ([#112](https://github.com/davisbuilds/feed/issues/112)) ([06db9bd](https://github.com/davisbuilds/feed/commit/06db9bd9d9a783424902435065abed8f1e21f7c5))
+
 ## [0.4.0](https://github.com/davisbuilds/feed/compare/v0.3.3...v0.4.0) (2026-11-26)
 
 
