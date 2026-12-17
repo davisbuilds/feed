@@ -12,15 +12,15 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
-    "openai>=3.62.2",
+    "openai>=3.66.0",
     "feedparser>=6.0.14",
-    "resend>=2.56.2",
+    "resend>=2.57.0",
     "httpx>=0.29.0",
     "beautifulsoup4>=4.15.0",
     "lxml>=6.2.1",
     "pyyaml>=6.0.4",
     "pydantic>=2.14.4",
-    "pydantic-settings>=2.16.3",
+    "pydantic-settings>=2.16.4",
     "typer>=0.29.3",
     "click>=8.5.1,<9.0.0",  # WHY: directly imported for CLI parameter metadata
     "rich>=15.0.0",
@@ -29,8 +29,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-anthropic = ["anthropic>=2.16.0"]
-gemini = ["google-genai>=3.6.1"]
+anthropic = ["anthropic>=2.18.0"]
+gemini = ["google-genai>=3.8.0"]
 dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
