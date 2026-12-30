@@ -91,22 +91,21 @@ def test_openai_client_wraps_invalid_json(monkeypatch) -> None:
         module.OpenAIClient(api_key="key", model="model").generate("prompt", "system", Answer)
 
 
-def test_anthropic_client_generates_json_and_usage(monkeypatch) -> None:
-    """Anthropic responses should be parsed from text blocks with usage attached."""
+def _anthropic_client(monkeypatch, **reply):
+    """Build the adapter over a fake SDK that returns one prepared message."""
     anthropic_module = ModuleType("anthropic")
 
     class FakeMessages:
-        def __init__(self) -> None:
-            self.kwargs = {}
-
-        def create(self, **kwargs):
+        def parse(self, **kwargs):
             self.kwargs = kwargs
             return SimpleNamespace(
-                content=[
-                    {"type": "text", "text": '{"answer": "anthropic"}'},
-                    {"type": "tool_use", "text": "ignored"},
-                ],
-                usage=SimpleNamespace(input_tokens=13, output_tokens=5),
+                **{
+                    "content": [],
+                    "parsed_output": None,
+                    "stop_reason": "end_turn",
+                    "usage": SimpleNamespace(input_tokens=13, output_tokens=5),
+                    **reply,
+                }
             )
 
     class FakeAnthropic:
@@ -117,33 +116,40 @@ def test_anthropic_client_generates_json_and_usage(monkeypatch) -> None:
     anthropic_module.Anthropic = FakeAnthropic
     monkeypatch.setitem(sys.modules, "anthropic", anthropic_module)
     module = _fresh_import("feed.llm.anthropic")
+    return module, module.AnthropicClient(api_key="key-abc", model="claude-test")
 
-    client = module.AnthropicClient(api_key="key-abc", model="claude-test")
+
+def test_anthropic_client_requests_the_schema_and_returns_usage(monkeypatch) -> None:
+    """The schema goes in the request, with room for thinking before the answer."""
+    _, client = _anthropic_client(
+        monkeypatch,
+        content=[
+            SimpleNamespace(type="thinking", thinking=""),
+            SimpleNamespace(type="text", text='{"answer": "anthropic"}'),
+        ],
+        parsed_output=Answer(answer="anthropic"),
+    )
+
     response = client.generate("prompt", "system", Answer)
 
     assert response.parsed == {"answer": "anthropic"}
     assert response.raw_text == '{"answer": "anthropic"}'
-    assert response.input_tokens == 13
-    assert response.output_tokens == 5
-    assert client.client.messages.kwargs["model"] == "claude-test"
-    assert (
-        "Return valid JSON matching this schema exactly"
-        in client.client.messages.kwargs["messages"][0]["content"]
+    assert (response.input_tokens, response.output_tokens) == (13, 5)
+    assert client.client.messages.kwargs == {
+        "model": "claude-test",
+        "system": "system",
+        "max_tokens": 16000,
+        "messages": [{"role": "user", "content": "prompt"}],
+        "output_format": Answer,
+    }
+
+
+@pytest.mark.parametrize("stop_reason", ["max_tokens", "refusal", "schema_enforcement_failed"])
+def test_anthropic_client_reports_why_there_is_no_answer(monkeypatch, stop_reason) -> None:
+    """A cut-off or declined reply is an error, never an empty summary."""
+    module, client = _anthropic_client(
+        monkeypatch, stop_reason=stop_reason, parsed_output=Answer(answer="partial")
     )
 
-
-def test_anthropic_text_extraction_accepts_objects_and_empty_blocks(monkeypatch) -> None:
-    """Anthropic text extraction should join text blocks and ignore non-text blocks."""
-    anthropic_module = ModuleType("anthropic")
-    anthropic_module.Anthropic = object
-    monkeypatch.setitem(sys.modules, "anthropic", anthropic_module)
-    module = _fresh_import("feed.llm.anthropic")
-
-    blocks = [
-        SimpleNamespace(type="text", text="first"),
-        SimpleNamespace(type="tool_use", text="ignored"),
-        {"type": "text", "text": "second"},
-    ]
-
-    assert module._extract_anthropic_text(blocks) == "first\nsecond"
-    assert module._extract_anthropic_text([]) == ""
+    with pytest.raises(module.LLMError, match=stop_reason):
+        client.generate("prompt", "system", Answer)

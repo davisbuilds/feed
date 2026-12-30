@@ -119,7 +119,7 @@ Minimum real digest config:
 ```ini
 LLM_PROVIDER=openai
 OPENAI_API_KEY=your_api_key
-# Defaults: LLM_MODEL=gpt-5.6-luna, LLM_REASONING_EFFORT=xhigh
+# Defaults: LLM_MODEL=gpt-6-luna, LLM_REASONING_EFFORT=xhigh
 ```
 
 To use an optional provider, set `LLM_PROVIDER=gemini` or `LLM_PROVIDER=anthropic`

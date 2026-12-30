@@ -1,7 +1,13 @@
 {
   "provider": "anthropic",
-  "lastUpdated": "2026-03-04T00:00:00Z",
+  "lastUpdated": "2026-12-30T00:00:00Z",
   "models": {
+    "claude-sonnet-5-6": {
+      "aliases": ["sonnet"],
+      "inputCostPerMTok": 2,
+      "outputCostPerMTok": 10,
+      "deprecated": false
+    },
     "claude-opus-4-6": {
       "aliases": ["claude-opus-4-6-20260219"],
       "inputCostPerMTok": 5,
@@ -12,19 +18,19 @@
       "aliases": [],
       "inputCostPerMTok": 15,
       "outputCostPerMTok": 75,
-      "deprecated": false
+      "deprecated": true
     },
     "claude-opus-4-5-20251101": {
       "aliases": ["claude-opus-4-5", "claude-opus-4-5-latest"],
       "inputCostPerMTok": 5,
       "outputCostPerMTok": 25,
-      "deprecated": false
+      "deprecated": true
     },
     "claude-opus-4-20250514": {
       "aliases": ["claude-opus-4", "claude-opus-4-latest", "opus"],
       "inputCostPerMTok": 15,
       "outputCostPerMTok": 75,
-      "deprecated": false
+      "deprecated": true
     },
     "claude-sonnet-4-6": {
       "aliases": [],
@@ -36,13 +42,13 @@
       "aliases": ["claude-sonnet-4-5", "claude-sonnet-4-5-latest"],
       "inputCostPerMTok": 3,
       "outputCostPerMTok": 15,
-      "deprecated": false
+      "deprecated": true
     },
     "claude-sonnet-4-20250514": {
-      "aliases": ["claude-sonnet-4", "claude-sonnet-4-latest", "sonnet"],
+      "aliases": ["claude-sonnet-4", "claude-sonnet-4-latest"],
       "inputCostPerMTok": 3,
       "outputCostPerMTok": 15,
-      "deprecated": false
+      "deprecated": true
     },
     "claude-haiku-4-5-20251001": {
       "aliases": ["claude-haiku-4-5", "claude-haiku-4-5-latest", "haiku"],

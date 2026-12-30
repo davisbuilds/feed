@@ -4,7 +4,8 @@ from types import ModuleType
 
 import pytest
 
-from feed.llm import LLMError, create_client
+from feed import pricing
+from feed.llm import PROVIDER_DEFAULTS, LLMError, create_client
 from feed.llm.retry import RetryClient
 
 
@@ -34,7 +35,7 @@ def test_create_client_openai_uses_provider_default(monkeypatch: pytest.MonkeyPa
     assert isinstance(client, RetryClient)
     assert isinstance(client.inner, _DummyClient)
     assert client.inner.api_key == "test-key"
-    assert client.inner.model == "gpt-5.6-luna"
+    assert client.inner.model == "gpt-6-luna"
     assert client.inner.reasoning_effort == "xhigh"
     assert client.inner.timeout == 120
 
@@ -105,3 +106,9 @@ def test_create_client_passes_retry_config(monkeypatch: pytest.MonkeyPatch) -> N
 
     assert isinstance(client, RetryClient)
     assert client.max_retries == 5
+
+
+@pytest.mark.parametrize("provider", list(PROVIDER_DEFAULTS))
+def test_every_default_model_has_a_price(provider: str) -> None:
+    """A default without a price would report runs as costing nothing known."""
+    assert pricing.lookup(PROVIDER_DEFAULTS[provider]) is not None

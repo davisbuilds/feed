@@ -75,7 +75,7 @@ def test_settings_applies_provider_default_model(monkeypatch) -> None:
     settings = Settings(_env_file=None)
 
     assert settings.llm_provider == "openai"
-    assert settings.llm_model == "gpt-5.6-luna"
+    assert settings.llm_model == "gpt-6-luna"
     assert settings.llm_reasoning_effort == "xhigh"
 
 
@@ -109,7 +109,7 @@ def test_ignores_legacy_gemini_model_for_non_gemini_provider(monkeypatch) -> Non
     settings = Settings()
 
     assert settings.llm_provider == "openai"
-    assert settings.llm_model == "gpt-5.6-luna"
+    assert settings.llm_model == "gpt-6-luna"
 
 
 def test_feed_config_rejects_invalid_feed_url(tmp_path) -> None:

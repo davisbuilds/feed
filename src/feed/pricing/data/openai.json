@@ -1,7 +1,13 @@
 {
   "provider": "openai",
-  "lastUpdated": "2026-08-13T00:00:00Z",
+  "lastUpdated": "2026-12-30T00:00:00Z",
   "models": {
+    "gpt-6-luna": {
+      "aliases": [],
+      "inputCostPerMTok": 0.1,
+      "outputCostPerMTok": 0.5,
+      "deprecated": false
+    },
     "gpt-5.6-luna": {
       "aliases": [],
       "inputCostPerMTok": 0.2,

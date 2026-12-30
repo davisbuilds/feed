@@ -119,11 +119,7 @@ class Settings(BaseSettings):
         # WHY: during staged env-var migrations a legacy GEMINI_MODEL can linger. When
         # the provider is not Gemini, ignore it and apply the provider default so a Gemini
         # model name is never sent to OpenAI or Anthropic.
-        if (
-            provider != "gemini"
-            and self.llm_model
-            and self.llm_model == PROVIDER_DEFAULTS["gemini"]
-        ):
+        if provider != "gemini" and self.llm_model and self.llm_model.startswith("gemini-"):
             self.llm_model = None
 
         if self.llm_model is None:

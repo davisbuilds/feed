@@ -1,12 +1,12 @@
 """Anthropic implementation of the LLM client interface."""
 
-import json
-from typing import Any
-
 from anthropic import Anthropic
 from pydantic import BaseModel
 
 from .base import LLMError, LLMResponse
+
+# WHY: current Claude models think before answering, and that counts against this limit.
+MAX_TOKENS = 16000
 
 
 class AnthropicClient:
@@ -22,54 +22,24 @@ class AnthropicClient:
         system: str,
         response_schema: type[BaseModel],
     ) -> LLMResponse:
-        """Generate JSON with Anthropic and normalize the response."""
-        schema_json = json.dumps(response_schema.model_json_schema(), indent=2)
-        user_prompt = f"{prompt}\n\nReturn valid JSON matching this schema exactly:\n{schema_json}"
-
+        """Generate structured output with Anthropic and normalize the response."""
         try:
-            response = self.client.messages.create(
+            response = self.client.messages.parse(
                 model=self.model,
                 system=system,
-                max_tokens=4096,
-                messages=[{"role": "user", "content": user_prompt}],
+                max_tokens=MAX_TOKENS,
+                messages=[{"role": "user", "content": prompt}],
+                output_format=response_schema,
             )
         except Exception as exc:  # pragma: no cover - provider SDK behavior
             raise LLMError(f"Anthropic API call failed: {exc}") from exc
 
-        raw_text = _extract_anthropic_text(response.content)
-
-        try:
-            parsed = json.loads(raw_text) if raw_text else {}
-        except Exception as exc:
-            raise LLMError(f"Anthropic response parsing failed: {exc}") from exc
-
-        usage = getattr(response, "usage", None)
-        input_tokens = int(getattr(usage, "input_tokens", 0) or 0) if usage else 0
-        output_tokens = int(getattr(usage, "output_tokens", 0) or 0) if usage else 0
+        if response.stop_reason != "end_turn" or response.parsed_output is None:
+            raise LLMError(f"Anthropic returned no usable answer ({response.stop_reason})")
 
         return LLMResponse(
-            parsed=parsed,
-            raw_text=raw_text,
-            input_tokens=input_tokens,
-            output_tokens=output_tokens,
+            parsed=response.parsed_output.model_dump(),
+            raw_text="\n".join(block.text for block in response.content if block.type == "text"),
+            input_tokens=response.usage.input_tokens,
+            output_tokens=response.usage.output_tokens,
         )
-
-
-def _extract_anthropic_text(blocks: Any) -> str:
-    """Extract text content from Anthropic response blocks."""
-    if not blocks:
-        return ""
-
-    text_parts: list[str] = []
-    for block in blocks:
-        if isinstance(block, dict):
-            if block.get("type") == "text" and isinstance(block.get("text"), str):
-                text_parts.append(block["text"])
-            continue
-
-        block_type = getattr(block, "type", None)
-        block_text = getattr(block, "text", None)
-        if block_type == "text" and isinstance(block_text, str):
-            text_parts.append(block_text)
-
-    return "\n".join(text_parts)

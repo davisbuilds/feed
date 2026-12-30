@@ -11,9 +11,9 @@ ReasoningEffort = Literal["none", "low", "medium", "high", "xhigh", "max"]
 DEFAULT_OPENAI_REASONING_EFFORT: ReasoningEffort = "xhigh"
 
 PROVIDER_DEFAULTS: dict[Provider, str] = {
-    "gemini": "gemini-3-flash-preview",
-    "openai": "gpt-5.6-luna",
-    "anthropic": "claude-sonnet-4-20250514",
+    "gemini": "gemini-3.5-flash-lite",
+    "openai": "gpt-6-luna",
+    "anthropic": "claude-sonnet-5-6",
 }
 
 
