@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.2](https://github.com/davisbuilds/feed/compare/v0.4.1...v0.4.2) (2026-12-30)
+
+
+### Bug Fixes
+
+* replace retired and outdated default models ([d2c604f](https://github.com/davisbuilds/feed/commit/d2c604f8344603252595b364b1443a8bc889f815))
+* replace retired and outdated default models ([#121](https://github.com/davisbuilds/feed/issues/121)) ([dbd8725](https://github.com/davisbuilds/feed/commit/dbd8725357b435a7085d3e41430ffbaf8988438a))
+
 ## [0.4.1](https://github.com/davisbuilds/feed/compare/v0.4.0...v0.4.1) (2026-12-24)
 
 ### Bug Fixes
