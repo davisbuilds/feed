@@ -21,9 +21,9 @@ def test_estimate_cost_uses_per_million_token_rates() -> None:
 
 def test_estimate_cost_tracks_the_default_luna_model() -> None:
     """The OpenAI primary model should have a non-stale cost estimate."""
-    cost = pricing.estimate_cost("gpt-5.6-luna", input_tokens=1_000_000, output_tokens=1_000_000)
+    cost = pricing.estimate_cost("gpt-6-luna", input_tokens=1_000_000, output_tokens=1_000_000)
 
-    assert cost == 1.4
+    assert cost == 0.6
 
 
 def test_estimate_cost_returns_none_for_unknown_model() -> None:

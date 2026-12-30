@@ -34,9 +34,9 @@ Provider defaults:
 
 | Provider | Default Model | Notes |
 |----------|---------------|-------|
-| `openai` | `gpt-5.6-luna` | Primary provider; `xhigh` reasoning by default. |
-| `gemini` | `gemini-3-flash-preview` | Optional dependency/provider. |
-| `anthropic` | `claude-sonnet-4-20250514` | Optional dependency/provider. |
+| `openai` | `gpt-6-luna` | Primary provider; `xhigh` reasoning by default. |
+| `gemini` | `gemini-3.5-flash-lite` | Optional dependency/provider. |
+| `anthropic` | `claude-sonnet-5-6` | Optional dependency/provider. |
 
 ## Storage Layer
 
