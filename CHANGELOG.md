@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.2](https://github.com/davisbuilds/feed/compare/v0.4.1...v0.4.2) (2026-12-30)
+
+### Bug Fixes
+
+- Default models are now `gpt-6-luna`, `gemini-3.5-flash-lite` and `claude-sonnet-5-6`.
+  The old Claude default was retired, so choosing Anthropic without naming a model
+  failed. A model you set with `LLM_MODEL` is unchanged. ([#121](https://github.com/davisbuilds/feed/pull/121))
+- A Claude reply that is cut off or declined is now reported as an error instead of an
+  empty or partial summary. ([#121](https://github.com/davisbuilds/feed/pull/121))
+
 ## [0.4.1](https://github.com/davisbuilds/feed/compare/v0.4.0...v0.4.1) (2026-12-24)
 
 ### Bug Fixes
