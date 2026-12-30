@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/davisbuilds/feed/compare/v0.4.0...v0.4.1) (2026-12-24)
+
+### Bug Fixes
+
+- `feed init` offers the sample feed list when Feed is installed from a wheel, not only
+  from a source checkout. ([#112](https://github.com/davisbuilds/feed/pull/112))
+
 ## [0.4.0](https://github.com/davisbuilds/feed/compare/v0.3.3...v0.4.0) (2026-11-26)
 
 
