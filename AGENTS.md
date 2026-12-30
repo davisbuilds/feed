@@ -77,6 +77,8 @@ written by `feed init`), overridden by a `.env` in the current directory.
   Conventional Commit subject, with `!` or a `BREAKING CHANGE:` footer for
   incompatible behavior; the PR title does not replace that, because Release
   Please reads the preserved commits (bump rules in `GIT_HISTORY_POLICY.md`).
+  For `feat`, `fix`, `perf`, `revert` or breaking commits, write the PR's
+  `## Release note` section for users; it is published as the changelog entry.
   Merging the Release Please PR tags a GitHub Release; leave it for the maintainer.
 - **Re-ground after compaction** in source, this file, the owning docs, and
   recent commits. A summary and your own earlier proposals are not user approval.

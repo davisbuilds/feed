@@ -37,7 +37,9 @@ is disabled, and each retained non-merge commit needs a Conventional Commit subj
 Use `!` or a `BREAKING CHANGE:` footer for incompatible CLI/configuration/output
 changes and describe migration.
 
-Release Please drafts `CHANGELOG.md`; review consumer meaning, compatibility,
+For changes users will notice, fill in the PR's Release note section; it becomes the
+changelog entry.
+Release Please maintains `CHANGELOG.md`; review consumer meaning, compatibility,
 and migration steps in the release PR instead of maintaining a parallel log.
 GitHub releases do not publish to PyPI.
 

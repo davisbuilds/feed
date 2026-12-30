@@ -62,11 +62,25 @@ report the same version as their package metadata.
 
 `.github/workflows/release-please.yml` runs after successful `CI` on a push to
 `main`. It checks that the tested SHA is still the current `main` SHA and skips
-superseded runs. The privileged job executes no checked-out code or artifacts.
+superseded runs. Jobs holding the App token execute no checked-out code or artifacts.
 Release Please opens or updates a release PR containing `pyproject.toml`,
-`uv.lock`, `.release-please-manifest.json`, and generated `CHANGELOG.md` changes.
+`uv.lock`, `.release-please-manifest.json`, and `CHANGELOG.md` changes.
 After that PR is reviewed, merged, and passes main CI, it creates a `vX.Y.Z` tag
 and GitHub release. This workflow does not publish to PyPI or attach packages.
+
+Release notes come from the `## Release note` section of each merged pull request,
+not from commit subjects. After Release Please updates its PR, a job with read-only
+permissions builds the notes with `scripts/release_notes.py`. A second job, which runs
+no repository code, saves them to `CHANGELOG.md` and the release PR body. A change with
+no usable note is published as its commit subject and listed above the published notes
+for review.
+
+Every `main` push rebuilds the notes, so do not edit them in the release PR. Edit the
+source pull request's section and rerun the latest Release Please run. The `Release
+note` check on each PR requires a section that fits its commits. Try it locally with
+`python3 scripts/release_notes.py check --body-file FILE origin/main`. The script and
+its test, `python3 scripts/test_release_notes.py`, are shared unchanged with other
+repositories, so change every copy together.
 
 The actual package/manifest version is `0.3.1`, with published tag `v0.3.1` at
 `cf241844644c0b3d7624775118818087236c4032`. The initial unreleased metadata
